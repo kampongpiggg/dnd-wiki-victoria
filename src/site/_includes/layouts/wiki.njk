@@ -1,0 +1,96 @@
+---
+permalink: "notes/{{ page.fileSlug | slugify }}/"
+---
+{# Article layout for every note: a Wikipedia-style page built from the note's front matter.
+   Optional front matter (set in Obsidian's Properties):
+     subtitle: "A short line under the title"
+     infobox:
+       title: "Box heading"          (defaults to the page title)
+       image: "/img/....jpg"          (optional)
+       rows:
+         - label: "Type"
+           value: "Party"
+#}
+{% set tocHtml = (content and (content | toc)) %}
+{% set catList = [] %}
+{% for tag in tags %}{% if tag != 'gardenEntry' and tag != 'note' %}{% set catList = catList.concat([tag]) %}{% endif %}{% endfor %}
+<!DOCTYPE html>
+<html lang="{{ meta.mainLanguage }}">
+  <head>
+    <title>{% if title %}{{ title }}{% else %}{{ page.fileSlug }}{% endif %} | {{ meta.siteNameHeader or "Wiki" }}</title>
+    {%include "components/pageheader.njk"%}
+    {% for imp in dynamics.common.head %}
+      {% include imp %}
+    {% endfor %}
+    {% for imp in dynamics.notes.head %}
+      {% include imp %}
+    {% endfor %}
+  </head>
+  <body class="wiki-page {{meta.bodyClasses}}">
+    <header class="wiki-topbar">
+      <a class="wiki-site" href="/">{{ meta.siteNameHeader or "Wiki" }}</a>
+      {% if settings.dgEnableSearch === true %}
+        {%include "components/searchButton.njk"%}
+      {% endif %}
+    </header>
+
+    <div class="wiki-shell">
+      <nav class="wiki-nav" aria-label="Site navigation">
+        {%include "components/filetree.njk"%}
+      </nav>
+
+      <main class="wiki-main">
+        <div class="wiki-tabs" role="tablist">
+          <span class="wiki-tab wiki-tab-active">Article</span>
+        </div>
+
+        <h1 class="wiki-title">{% if title %}{{ title }}{% else %}{{ page.fileSlug }}{% endif %}</h1>
+        {% if subtitle %}<div class="wiki-subtitle">{{ subtitle }}</div>{% endif %}
+
+        <div class="wiki-body">
+          {% if infobox %}
+            <table class="infobox">
+              <caption>{% if infobox.title %}{{ infobox.title }}{% elif title %}{{ title }}{% else %}{{ page.fileSlug }}{% endif %}</caption>
+              {% if infobox.image %}
+                <tr><td colspan="2" class="infobox-image"><img src="{{ infobox.image }}" alt=""></td></tr>
+              {% endif %}
+              {% for row in infobox.rows %}
+                <tr><th scope="row">{{ row.label }}</th><td>{{ row.value }}</td></tr>
+              {% endfor %}
+            </table>
+          {% endif %}
+
+          {% if tocHtml %}
+            <div class="toc-box">
+              <div class="toc-box-title">Contents</div>
+              {{ tocHtml | safe }}
+            </div>
+          {% endif %}
+
+          <div class="markdown-rendered">
+            {{ content | hideDataview | taggify | link | safe }}
+          </div>
+        </div>
+
+        {% if catList.length %}
+          <div class="wiki-catlinks">
+            <span class="wiki-catlinks-label">Categories:</span>
+            {% for cat in catList %}<span class="wiki-cat">{{ cat }}</span>{% endfor %}
+          </div>
+        {% endif %}
+      </main>
+    </div>
+
+    {% if settings.dgEnableSearch === true %}
+      {%include "components/searchContainer.njk"%}
+    {% endif %}
+    {% include "components/references.njk" %}
+    {% for imp in dynamics.common.footer %}
+      {% include imp %}
+    {% endfor %}
+    {% for imp in dynamics.notes.footer %}
+      {% include imp %}
+    {% endfor %}
+    {%include "components/lucideIcons.njk"%}
+  </body>
+</html>

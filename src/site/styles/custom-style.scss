@@ -1,13 +1,168 @@
-body {
-    /***
-      ADD YOUR CUSTOM STYLING HERE. (INSIDE THE body {...} section.)
-      IT WILL TAKE PRECEDENCE OVER THE STYLING IN THE STYLE.CSS FILE.
-   ***/
-    //  background-color: white;
-    //  .content {
-    //   font-size: 14px;
-    //  }
-    //  h1 {
-    //   color: black;
-    //  }
+/***
+  Wikipedia-style article pages. Everything here is scoped to body.wiki-page
+  (set by layouts/wiki.njk), so the template's own styles still apply elsewhere.
+***/
+
+body.wiki-page {
+  --wk-bg: #ffffff;
+  --wk-text: #202122;
+  --wk-muted: #54595d;
+  --wk-link: #3366cc;
+  --wk-link-new: #d73333;
+  --wk-border: #a2a9b1;
+  --wk-soft: #eaecf0;
+  --wk-panel: #f8f9fa;
+  --wk-serif: 'Linux Libertine', 'Georgia', 'Times New Roman', serif;
+  --wk-sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+
+  /* The template's theme (obsidian-base.css) styles headings, links, tables and
+     panels through these variables. Overriding them here keeps everything light. */
+  --background-primary: #ffffff;
+  --background-primary-alt: #f8f9fa;
+  --background-secondary: #f8f9fa;
+  --background-secondary-alt: #ffffff;
+  --background-modifier-border: #a2a9b1;
+  --background-modifier-border-hover: #72777d;
+  --background-modifier-border-focus: #72777d;
+  --background-modifier-hover: rgba(51, 102, 204, 0.06);
+  --text-normal: #202122;
+  --text-muted: #54595d;
+  --text-faint: #72777d;
+  --text-accent: #3366cc;
+  --text-accent-hover: #2a4b8d;
+  --link-color: #3366cc;
+  --link-color-hover: #2a4b8d;
+  --link-unresolved-color: #d73333;
+  --link-unresolved-opacity: 1;
+  --h1-color: #202122;
+  --h2-color: #202122;
+  --h3-color: #202122;
+  --h4-color: #202122;
+  --h5-color: #202122;
+  --h6-color: #202122;
+  --h1-font: var(--wk-serif);
+  --h2-font: var(--wk-serif);
+  --h3-font: var(--wk-serif);
+  --h1-weight: 400;
+  --h2-weight: 400;
+  --h3-weight: 700;
+  --h4-weight: 700;
+  --table-background: transparent;
+  --table-header-background: #f8f9fa;
+  --table-border-color: #a2a9b1;
+  --table-text-color: #202122;
+  --table-header-color: #202122;
+  --divider-color: #a2a9b1;
+  --hr-color: #a2a9b1;
+
+  background: var(--wk-bg);
+  color: var(--wk-text);
+  font-family: var(--wk-sans);
+  font-size: 15px;
+  line-height: 1.6;
+  margin: 0;
+
+  a { color: var(--wk-link); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a.internal-link.is-unresolved { color: var(--wk-link-new); }
+
+  /* top bar */
+  .wiki-topbar {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 44px; padding: 0 16px; background: var(--wk-panel);
+    border-bottom: 1px solid var(--wk-border);
+  }
+  .wiki-site {
+    font-family: var(--wk-serif); font-size: 20px; font-weight: 600; color: var(--wk-text);
+  }
+
+  /* layout: nav column and article column */
+  .wiki-shell { display: grid; grid-template-columns: 220px minmax(0, 1fr); min-height: calc(100vh - 44px); }
+  .wiki-nav {
+    padding: 16px 12px; border-right: 1px solid var(--wk-soft); background: var(--wk-panel);
+    font-size: 14px; overflow: auto;
+  }
+  .wiki-nav .filetree, .wiki-nav .nav-folder-title { color: var(--wk-text); }
+
+  .wiki-main { padding: 18px 40px 40px; max-width: 980px; }
+
+  /* tabs */
+  .wiki-tabs { display: flex; gap: 2px; border-bottom: 1px solid var(--wk-border); margin-bottom: 10px; }
+  .wiki-tab {
+    padding: 6px 12px; font-size: 14px; color: var(--wk-link);
+    border: 1px solid transparent; border-bottom: 0; border-radius: 2px 2px 0 0;
+  }
+  .wiki-tab-active { background: var(--wk-bg); color: var(--wk-text); border-color: var(--wk-border); margin-bottom: -1px; }
+
+  /* title and subtitle */
+  .wiki-title {
+    font-family: var(--wk-serif); font-size: 2em; font-weight: 400; line-height: 1.2;
+    margin: 0.2em 0 0; padding-bottom: 0.1em; border-bottom: 1px solid var(--wk-border); color: var(--wk-text);
+  }
+  .wiki-subtitle { font-size: 14px; color: var(--wk-muted); margin: 4px 0 14px; font-style: italic; }
+
+  /* article body */
+  .wiki-body { font-family: var(--wk-serif); font-size: 16px; line-height: 1.6; }
+  .wiki-body .markdown-rendered { font-family: var(--wk-serif); }
+  .wiki-body h1, .wiki-body h2, .wiki-body h3, .wiki-body h4, .wiki-body h5 { color: var(--wk-text); font-family: var(--wk-serif); font-weight: 400; }
+  .wiki-body h2 { font-size: 1.5em; border-bottom: 1px solid var(--wk-border); padding-bottom: 2px; margin: 1.2em 0 0.4em; }
+  .wiki-body h3 { font-size: 1.2em; font-weight: 700; margin: 1em 0 0.3em; }
+  .wiki-body h4, .wiki-body h5 { font-size: 1em; font-weight: 700; margin: 0.8em 0 0.2em; }
+  .wiki-body p { margin: 0.5em 0 0.9em; }
+  .wiki-body img { max-width: 100%; height: auto; }
+  .wiki-body blockquote { border-left: 4px solid var(--wk-soft); margin: 1em 0; padding: 0.1em 1em; color: var(--wk-muted); }
+  .wiki-body table:not(.infobox) { border-collapse: collapse; margin: 1em 0; font-family: var(--wk-sans); font-size: 14px; }
+  .wiki-body table:not(.infobox) th, .wiki-body table:not(.infobox) td { border: 1px solid var(--wk-border); padding: 4px 8px; }
+  .wiki-body table:not(.infobox) th { background: var(--wk-panel); }
+
+  /* infobox: a floated panel on the right of the article */
+  .wiki-body .infobox {
+    float: right; clear: right; width: 22em; max-width: 100%; margin: 0 0 1em 1.4em;
+    border: 1px solid var(--wk-border); background: var(--wk-panel); font-family: var(--wk-sans);
+    font-size: 14px; border-collapse: collapse;
+  }
+  .wiki-body .infobox caption {
+    font-family: var(--wk-serif); font-size: 1.2em; font-weight: 700; padding: 6px 8px; caption-side: top;
+    background: var(--wk-soft);
+  }
+  .wiki-body .infobox th, .wiki-body .infobox td { border-top: 1px solid var(--wk-soft); padding: 4px 8px; vertical-align: top; text-align: left; }
+  .wiki-body .infobox th { width: 35%; font-weight: 700; color: var(--wk-text); }
+  .wiki-body .infobox-image { text-align: center; padding: 8px; }
+
+  /* contents box */
+  .wiki-body .toc-box {
+    float: left; clear: left; min-width: 14em; max-width: 22em; margin: 0 1.4em 1em 0;
+    border: 1px solid var(--wk-border); background: var(--wk-panel); padding: 8px 12px; font-family: var(--wk-sans); font-size: 14px;
+  }
+  .wiki-body .toc-box-title { font-weight: 700; text-align: center; margin-bottom: 4px; }
+  .wiki-body .toc-box ul, .wiki-body .toc-box ol { margin: 0; padding-left: 1.2em; }
+  .wiki-body .toc-box li { margin: 2px 0; }
+  .wiki-body .toc-box .nested-list { padding-left: 1em; }
+  /* the template collapses nested contents lists; this box always shows them */
+  .wiki-body .toc-box nav, .wiki-body .toc-box ol, .wiki-body .toc-box li { display: block !important; }
+  .wiki-body .toc-box ol ol { padding-left: 1.2em; }
+
+  /* categories and footer */
+  .wiki-catlinks {
+    margin-top: 2em; padding: 6px 10px; border: 1px solid var(--wk-border); background: var(--wk-panel);
+    font-family: var(--wk-sans); font-size: 14px; clear: both;
+  }
+  .wiki-catlinks-label { font-weight: 700; margin-right: 6px; }
+  .wiki-cat { display: inline-block; margin: 2px 8px 2px 0; color: var(--wk-link); }
+
+  /* site name in the navigation: the template sets it inline, so use !important */
+  .wiki-nav h1 { color: var(--wk-text) !important; font-family: var(--wk-serif) !important; font-size: 1.5em !important; font-weight: 400 !important; margin: 4px 0 14px !important; }
+
+  /* tables: plain white cells, no column stripes */
+  --table-column-alt-background: transparent;
+  --table-row-alt-background: transparent;
+  .wiki-body table td, .wiki-body table th { background: transparent !important; }
+  .wiki-body table th { background: var(--wk-panel) !important; }
+
+  /* thin grey rules under the title and section headings */
+  .wiki-title, .wiki-body h2 { border-bottom: 1px solid var(--wk-border) !important; }
+
+  /* clear floats and hide the template's own chrome on article pages */
+  .wiki-body::after { content: ''; display: block; clear: both; }
+  .wiki-main .timestamps, .wiki-main .header-meta, .wiki-main .note-growth { display: none; }
 }
