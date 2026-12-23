@@ -7,7 +7,7 @@ module.exports = {
   eleventyComputed: {
     layout: (data) => {
       if (data.tags.indexOf("gardenEntry") != -1) {
-        return "layouts/index.njk";
+        return "layouts/wiki.njk";
       }
       return "layouts/wiki.njk";
     },
