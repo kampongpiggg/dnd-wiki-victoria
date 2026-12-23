@@ -159,6 +159,36 @@ body.wiki-page {
   .wiki-body table td, .wiki-body table th { background: transparent !important; }
   .wiki-body table th { background: var(--wk-panel) !important; }
 
+  /* Obsidian callouts: the friend's notes use [!infobox] for the floated infobox,
+     and other callouts (such as quotes) become plain light panels */
+  .callout[data-callout="infobox"] {
+    float: right; clear: right; width: 22em; max-width: 100%; margin: 0 0 1em 1.4em; padding: 0;
+    border: 1px solid var(--wk-border); background: var(--wk-panel); font-family: var(--wk-sans); font-size: 14px;
+  }
+  .callout[data-callout="infobox"] > .callout-title { display: none; }
+  .callout[data-callout="infobox"] .callout-content { padding: 0; }
+  .callout[data-callout="infobox"] h1 {
+    font-family: var(--wk-serif); font-size: 1.25em; font-weight: 700; text-align: center; margin: 0;
+    padding: 6px 8px; background: var(--wk-soft) !important; border-bottom: 1px solid var(--wk-border);
+    color: var(--wk-text) !important;
+  }
+  .callout[data-callout="infobox"] h6 {
+    font-family: var(--wk-sans); font-size: 13px; font-weight: 700; text-align: center; margin: 8px 0 0;
+    padding: 4px 8px; background: var(--wk-soft) !important; color: var(--wk-text) !important;
+  }
+  .callout[data-callout="infobox"] img { display: block; width: 100%; height: auto; margin: 0; }
+  .callout[data-callout="infobox"] p { margin: 0; padding: 0 8px; }
+  .callout[data-callout="infobox"] table { width: 100%; border-collapse: collapse; margin: 0; font-size: 13px; }
+  .callout[data-callout="infobox"] th, .callout[data-callout="infobox"] td { border-top: 1px solid var(--wk-soft); padding: 4px 8px; text-align: left; vertical-align: top; }
+  .callout[data-callout="infobox"] th { width: 35%; }
+  .callout:not([data-callout="infobox"]) {
+    background: var(--wk-panel) !important; border: 1px solid var(--wk-border) !important; color: var(--wk-text) !important;
+    font-family: var(--wk-serif); font-size: 15px; margin: 1em 0; padding: 8px 12px;
+  }
+  .callout .callout-title, .callout .callout-title * { color: var(--wk-muted) !important; font-family: var(--wk-sans); font-size: 13px; }
+  .callout:not([data-callout="infobox"]) .callout-content { font-style: italic; }
+  .callout [data-lucide], .callout i { display: none; }
+
   /* thin grey rules under the title and section headings */
   .wiki-title, .wiki-body h2 { border-bottom: 1px solid var(--wk-border) !important; }
 
