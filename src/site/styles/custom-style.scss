@@ -126,7 +126,7 @@ body.wiki-page {
     width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8;
     stroke-linecap: round; stroke-linejoin: round;
   }
-  .wk-menu-btn { display: none; }
+  .wk-menu-btn { display: inline-grid; }
   .wk-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--wk-text); font-weight: 650; letter-spacing: -0.01em; }
   .wk-brand:hover { text-decoration: none; }
   .wk-brand-mark {
@@ -145,16 +145,35 @@ body.wiki-page {
 
   /* ---------- layout shell ---------- */
 
-  .wk-shell { display: grid; grid-template-columns: 272px minmax(0, 1fr); min-height: calc(100vh - 60px); }
+  .wk-shell { display: grid; grid-template-columns: minmax(0, 1fr); min-height: calc(100vh - 60px); }
+  .wk-shell.has-toc { grid-template-columns: 220px minmax(0, 1fr); }
 
-  .wk-side {
-    position: sticky; top: 60px; height: calc(100vh - 60px); overflow: auto;
-    border-right: 1px solid var(--wk-line); background: var(--wk-surface);
-    padding: 18px 14px 40px;
+  /* contents: the left column, beside the article */
+  .wk-toc-col {
+    position: sticky; top: 60px; align-self: start; max-height: calc(100vh - 60px); overflow: auto;
+    padding: 36px 10px 40px 26px;
   }
+
+  /* navigation drawer, opened from the hamburger on every screen size */
+  .wk-side {
+    position: fixed; top: 0; left: 0; bottom: 0; width: min(300px, 86vw); z-index: 60;
+    padding: 0 14px 40px; overflow: auto; background: var(--wk-surface);
+    border-right: 1px solid var(--wk-line); box-shadow: var(--wk-shadow);
+    transform: translateX(-102%); transition: transform .28s ease;
+  }
+  .wk-side-head { position: sticky; top: 0; z-index: 1; display: flex; align-items: center; justify-content: space-between; height: 60px; margin: 0 -14px 10px; padding: 0 10px 0 18px; background: var(--wk-surface); border-bottom: 1px solid var(--wk-line); }
+  .wk-side-label { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--wk-muted); }
   .wk-side-inner { font-size: 14px; }
+  .wk-side h1 { display: none !important; }
+  .wk-scrim { position: fixed; inset: 0; background: var(--wk-scrim); z-index: 55; opacity: 0; pointer-events: none; transition: opacity .2s; }
+  &.nav-open .wk-side { transform: none; }
+  &.nav-open .wk-scrim { opacity: 1; pointer-events: auto; }
+  &.nav-open { overflow: hidden; }
   /* the template's file tree, restyled */
-  .wk-side h1 { font-family: var(--wk-serif) !important; font-size: 18px !important; margin: 0 0 12px !important; color: var(--wk-text) !important; border: 0 !important; padding: 0 !important; }
+  .wk-side .filetree-wrapper, .wk-side .filetree-sidebar {
+    display: block !important; position: static !important; width: auto !important; height: auto !important;
+    max-width: none !important; background: transparent !important; border: 0 !important; padding: 0 !important;
+  }
   .wk-side .filetree, .wk-side .nav-folder-title, .wk-side .foldername, .wk-side .filename { color: var(--wk-muted) !important; }
   .wk-side .notelink { border-radius: 8px; padding: 2px 6px; }
   .wk-side .notelink:hover { background: var(--wk-surface-2); }
@@ -204,17 +223,20 @@ body.wiki-page {
 
   /* ---------- contents ---------- */
 
-  .wk-toc {
-    margin: 0 0 28px; padding: 14px 18px; border-radius: 14px; background: var(--wk-surface);
-    border: 1px solid var(--wk-line); font-size: 14.5px; max-width: 420px;
+  /* on desktop the contents column is a fixed label with its list under it */
+  .wk-toc { font-size: 14px; }
+  .wk-toc summary {
+    list-style: none; pointer-events: none; cursor: default; margin: 0 0 10px; padding: 0 10px;
+    font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--wk-muted);
   }
-  .wk-toc summary { cursor: pointer; font-weight: 650; list-style: none; display: flex; justify-content: space-between; }
-  .wk-toc summary::after { content: '\2212'; color: var(--wk-faint); }
-  .wk-toc:not([open]) summary::after { content: '+'; }
   .wk-toc summary::-webkit-details-marker { display: none; }
-  .wk-toc ol, .wk-toc ul { margin: 10px 0 0; padding-left: 1.1em; }
-  .wk-toc li { margin: 4px 0; }
-  .wk-toc li li { color: var(--wk-muted); }
+  .wk-toc summary::after { content: none; }
+  .wk-toc ol, .wk-toc ul { list-style: none; margin: 0; padding: 0; }
+  .wk-toc li { margin: 0; }
+  .wk-toc a { display: block; padding: 6px 10px; border-radius: 8px; color: var(--wk-muted); line-height: 1.35; }
+  .wk-toc a:hover { background: var(--wk-surface-2); color: var(--wk-text); text-decoration: none; }
+  .wk-toc ol ol { margin: 2px 0 6px 12px; padding-left: 8px; border-left: 1px solid var(--wk-line); }
+  .wk-toc ol ol a { font-size: 13px; padding: 4px 10px; }
 
   /* ---------- prose ---------- */
 
@@ -336,24 +358,15 @@ body.wiki-page {
 
   /* ---------- responsive ---------- */
 
+  /* narrower screens: the contents become a collapsible block above the article */
   @media (max-width: 1080px) {
-    .wk-shell { grid-template-columns: minmax(0, 1fr); }
-    .wk-menu-btn { display: inline-grid; }
-    .wk-side {
-      position: fixed; top: 0; left: 0; bottom: 0; height: auto; width: min(320px, 86vw); z-index: 60;
-      padding-top: 76px; transform: translateX(-102%); transition: transform .28s ease;
-      box-shadow: var(--wk-shadow); border-right: 1px solid var(--wk-line);
-    }
-    &.nav-open .wk-side { transform: none; }
-    .wk-scrim { position: fixed; inset: 0; background: var(--wk-scrim); z-index: 55; opacity: 0; pointer-events: none; transition: opacity .2s; }
-    &.nav-open .wk-scrim { opacity: 1; pointer-events: auto; }
-    &.nav-open { overflow: hidden; }
-    /* the template hides its file tree on narrow screens; the drawer needs it */
-    .wk-side .filetree-wrapper, .wk-side .filetree-sidebar {
-      display: block !important; position: static !important; width: auto !important; height: auto !important;
-      max-width: none !important; background: transparent !important; border: 0 !important; padding: 0 !important;
-    }
-    .wk-side h1 { display: none !important; }
+    .wk-shell.has-toc { grid-template-columns: minmax(0, 1fr); }
+    .wk-toc-col { position: static; max-height: none; padding: 18px 0 0; }
+    .wk-toc { background: var(--wk-surface); border: 1px solid var(--wk-line); border-radius: 14px; padding: 12px 14px; }
+    .wk-toc summary { pointer-events: auto; cursor: pointer; display: flex; justify-content: space-between; align-items: center; margin: 0; padding: 0 4px; }
+    .wk-toc summary::after { content: '\2212'; color: var(--wk-faint); font-size: 16px; font-weight: 500; }
+    .wk-toc:not([open]) summary::after { content: '+'; }
+    .wk-toc[open] summary { margin-bottom: 8px; }
   }
 
   @media (max-width: 760px) {
@@ -365,10 +378,6 @@ body.wiki-page {
     .wk-title { font-size: 2rem; }
     .wk-prose table:not(.infobox) { display: block; overflow-x: auto; }
     .wk-infobox-row { grid-template-columns: 40% 1fr; }
-  }
-
-  @media (min-width: 1081px) {
-    .wk-scrim { display: none; }
   }
 
   @media (prefers-reduced-motion: reduce) {

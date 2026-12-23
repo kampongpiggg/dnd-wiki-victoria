@@ -41,6 +41,8 @@
     setNav(!document.body.classList.contains('nav-open'));
   });
   if (scrim) scrim.addEventListener('click', function () { setNav(false); });
+  var closeBtn = document.querySelector('.wk-side-close');
+  if (closeBtn) closeBtn.addEventListener('click', function () { setNav(false); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setNav(false); });
   // closing the drawer when a page link is chosen
   var side = document.getElementById('wk-side');

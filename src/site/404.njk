@@ -1,27 +1,45 @@
-
+---
+permalink: "404/index.html"
+---
 <!DOCTYPE html>
-<html lang="{{ meta.mainLanguage }}">
-    <head>
-        <title>Nothing here</title>
-        <link href="/styles/digital-garden-base.css" rel="stylesheet">
-        {%-if meta.themeStyle%}
-            <link href="/styles/obsidian-base.css" rel="stylesheet">
-    	    <link href="{{meta.themeStyle}}" rel="stylesheet">
-        {% else %}
-            <link href="/styles/style.css" rel="stylesheet">
-        {%endif%}
-
-        <link href="/styles/custom-style.css" rel="stylesheet">
-    </head>
-    <body class="theme-{{meta.baseTheme}} markdown-preview-view">
-        <div class="content centered">
-
-            {%-if not meta.themeStyle%}
-                <div class="font-bg"> &#x1F60E; </div>
-            {%endif%}
-            <h1>There is nothing here</h1>
-            <p>If you got here from a link, this note is probably not made public</p>
-            <a href="/">Go back home</a>
-        </div>
-    </body>
+<html lang="{{ meta.mainLanguage }}" data-wk-theme="light">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <title>Page not found · {{ meta.siteNameHeader or "Victorian Empire" }}</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('wk-theme');
+          var dark = saved ? saved === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+          document.documentElement.dataset.wkTheme = dark ? 'dark' : 'light';
+        } catch (e) {}
+      })();
+    </script>
+    <link rel="stylesheet" href="/styles/custom-style.css">
+  </head>
+  <body class="wiki-page">
+    <header class="wk-top">
+      <a class="wk-brand" href="/">
+        <span class="wk-brand-mark" aria-hidden="true">V</span>
+        <span class="wk-brand-name">{{ meta.siteNameHeader or "Victorian Empire" }}</span>
+      </a>
+      <div class="wk-top-actions">
+        <button class="wk-btn wk-theme-btn" type="button" aria-label="Switch between light and dark mode">
+          <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+        </button>
+      </div>
+    </header>
+    <main class="wk-main">
+      <article class="wk-article wk-missing">
+        <p class="wk-tag">404</p>
+        <h1 class="wk-title">This page has not been written yet</h1>
+        <p class="wk-sub">The link may be out of date, or the page may have been renamed.</p>
+        <p><a class="wk-home-link" href="/">Back to the front page</a></p>
+      </article>
+    </main>
+    <script src="/scripts/wiki.js" defer></script>
+  </body>
 </html>

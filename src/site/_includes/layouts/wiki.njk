@@ -67,12 +67,29 @@ permalink: "notes/{{ page.fileSlug | slugify }}/"
 
     <div class="wk-scrim" aria-hidden="true"></div>
 
-    <div class="wk-shell">
-      <aside class="wk-side" id="wk-side" aria-label="Site navigation">
-        <div class="wk-side-inner">
-          {%include "components/filetree.njk"%}
-        </div>
-      </aside>
+    {# navigation lives in the hamburger drawer, on every screen size #}
+    <aside class="wk-side" id="wk-side" aria-label="Site navigation">
+      <div class="wk-side-head">
+        <span class="wk-side-label">Pages</span>
+        <button class="wk-btn wk-side-close" type="button" aria-label="Close navigation">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+      <div class="wk-side-inner">
+        {%include "components/filetree.njk"%}
+      </div>
+    </aside>
+
+    <div class="wk-shell{% if tocHtml %} has-toc{% endif %}">
+      {# contents sit in the left column, so the centre is the article only #}
+      {% if tocHtml %}
+        <aside class="wk-toc-col" aria-label="On this page">
+          <details class="wk-toc" open>
+            <summary>On this page</summary>
+            {{ tocHtml | safe }}
+          </details>
+        </aside>
+      {% endif %}
 
       <main class="wk-main" id="content">
         <article class="wk-article">
@@ -98,13 +115,6 @@ permalink: "notes/{{ page.fileSlug | slugify }}/"
                 {% endfor %}
               </dl>
             </aside>
-          {% endif %}
-
-          {% if tocHtml %}
-            <details class="wk-toc" open>
-              <summary>Contents</summary>
-              {{ tocHtml | safe }}
-            </details>
           {% endif %}
 
           <div class="wk-prose markdown-rendered">
