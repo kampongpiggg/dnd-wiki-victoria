@@ -48,6 +48,8 @@
 /* ---------- base ---------- */
 
 body.wiki-page {
+  /* the template sets body to overflow:hidden and contain:strict (its app shell); that stops finger scrolling on phones */
+  overflow: visible; contain: none;
   /* map the template's Obsidian variables onto the tokens */
   --background-primary: var(--wk-surface);
   --background-primary-alt: var(--wk-surface-2);
