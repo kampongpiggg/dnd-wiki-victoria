@@ -1,5 +1,14 @@
 ---
-{"dg-publish":true,"permalink":"/1. The Party/The Party/"}
+dg-publish: true
+permalink: "/1. The Party/The Party/"
+subtitle: "A group of unlikely allies"
+infobox:
+  title: "The Party"
+  rows:
+    - label: "Assembled by"
+      value: "The Eyes of the Emperor"
+    - label: "Members"
+      value: "Six heroes"
 ---
 
 
