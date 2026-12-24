@@ -24,7 +24,7 @@ Assembled by the *Eyes of the Emperor* to destroy the Devourer, this motley crew
 They have since made their way to [[2. The World/Locations/Port M'Kaze\|Port M'Kaze]], in search of information regarding the Devourer.
 
 # The Graying
-The Graying has been active for 67 days. Of all the known individuals suffering from [[2. The World/History/The Graying\| the Graying]], their current health status is tracked below:
+The Graying has been active for 68 days. Of all the known individuals suffering from [[2. The World/History/The Graying\| the Graying]], their current health status is tracked below:
 
 <div style="width: 100%; background: #1a1a1a; border: 2px solid #2d5a27; border-radius: 8px; overflow: hidden; position: relative;">
   <div style="width: 67.16%; background: linear-gradient(90deg, #1b4d16, #2d5a27); height: 25px; animation: pulse 3s infinite ease-in-out;">
@@ -70,7 +70,7 @@ The Graying has been active for 67 days. Of all the known individuals suffering 
   73 Days Remaining | 44% Corrupted
 </p>
 
-In addition, it has been **7** days since the death of [[2. The World/People/Senator Arianwen Amadeus\|Senator Arianwen Amadeus]].
+In addition, it has been **8** days since the death of [[2. The World/People/Senator Arianwen Amadeus\|Senator Arianwen Amadeus]].
 
 # The World
 
